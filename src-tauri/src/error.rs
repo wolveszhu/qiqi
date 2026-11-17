@@ -21,6 +21,10 @@ pub enum AppError {
     Io(String),
     /// 配置类错误（校验失败、版本过高等用户可行动的失败）。
     Config(String),
+    /// 账户系统错误（注册/登录/验证码/绑定等服务端返回的业务错误）。
+    Account(String),
+    /// 网络错误（账户服务不可达/超时等非 LLM 的网络失败）。
+    Network(String),
 }
 
 impl std::fmt::Display for AppError {
@@ -32,6 +36,8 @@ impl std::fmt::Display for AppError {
             Self::Probe(m) => ("probe", m),
             Self::Io(m) => ("io", m),
             Self::Config(m) => ("config", m),
+            Self::Account(m) => ("account", m),
+            Self::Network(m) => ("network", m),
         };
         write!(f, "[{kind}] {msg}")
     }
@@ -101,6 +107,8 @@ mod tests {
             AppError::Probe("p".into()),
             AppError::Io("i".into()),
             AppError::Config("c".into()),
+            AppError::Account("a".into()),
+            AppError::Network("n".into()),
         ];
         for v in &all {
             let json = serde_json::to_string(v).expect("序列化");

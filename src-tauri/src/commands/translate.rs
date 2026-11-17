@@ -33,6 +33,8 @@ fn error_kind(e: &AppError) -> &'static str {
         AppError::Probe(_) => "probe",
         AppError::Io(_) => "io",
         AppError::Config(_) => "config",
+        AppError::Account(_) => "account",
+        AppError::Network(_) => "network",
     }
 }
 

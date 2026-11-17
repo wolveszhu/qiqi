@@ -17,7 +17,7 @@ use crate::config::EMBEDDING_DIM;
 /// 应用支持的目标 schema 版本（= 链上迁移条数）。
 /// 新迁移追加时同步 +1（操作路径见 `README.md` §4.1）；
 /// `connection::apply_migrations` 据此判定版本三分支。
-pub const TARGET_VERSION: usize = 15;
+pub const TARGET_VERSION: usize = 16;
 
 /// 应用支持的迁移链（M1 核心表+种子 → M2 vec0 → M3 tiered → M4 dnd/频率 →
 /// M5 自定义模型表 → M6 内置模型表 → M7 清空三档 → M8 额度用量 →
@@ -25,7 +25,8 @@ pub const TARGET_VERSION: usize = 15;
 /// M12 内置翻译凭据种子 + 用户自填多服务商表 →
 /// M13 内置翻译服务商表（百度 + 讯飞凭据与各自月度上限）→
 /// M14 兜底上限对齐每家每月 5,000 →
-/// M15 custom_avatars 自定义导入形象表）。
+/// M15 custom_avatars 自定义导入形象表 →
+/// M16 user_account 用户账户本地绑定表）。
 ///
 /// M2 的 SQL 由 `EMBEDDING_DIM` 运行时渲染，而 `M::up` 只接受 `&'static str`——
 /// 以 `Box::leak` 转为 `'static`（进程内迁移链仅构造一次，泄漏量 = 一条 SQL，可接受；
@@ -82,6 +83,8 @@ pub fn chain() -> Migrations<'static> {
         M::up(include_str!("migrations/M14__builtin_translate_cap_5000.sql")),
         // M15：custom_avatars 自定义导入形象表（仅建表，无种子）。
         M::up(include_str!("migrations/M15__custom_avatars.sql")),
+        // M16：user_account 用户账户本地绑定表（仅建表，匿名 ID/用户名在仓储首次读取时播种）。
+        M::up(include_str!("migrations/M16__user_account.sql")),
     ])
 }
 

@@ -10,7 +10,32 @@
  * 实际输出为小写 kind（db/llm/window/probe/io/config），unknown 兜底非 Rust 错误。
  */
 export type AppErrorKind =
-  "db" | "llm" | "window" | "probe" | "io" | "config" | "unknown";
+  "db" | "llm" | "window" | "probe" | "io" | "config" | "account" | "network" | "unknown";
+
+// ---------- 用户账户（接口契约：account_* 命令） ----------
+
+/** 账户快照（不含令牌与凭据明文）。 */
+export interface AccountSnapshot {
+  anonymousId: string;
+  userId: string | null;
+  emailMask: string | null;
+  displayName: string;
+  loggedIn: boolean;
+}
+
+/** LLM 默认配置（服务端下发；不含密钥）。 */
+export interface LlmDefault {
+  providerId: string;
+  baseUrl: string;
+  model: string;
+  isDefault: boolean;
+}
+
+/** 凭据字段（仅内存持有；前端按需取用，不持久化）。 */
+export interface CredentialField {
+  field: string;
+  value: string;
+}
 
 /** 规整后的错误对象（api/client.ts 产出）。 */
 export interface AppError {

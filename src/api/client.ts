@@ -17,6 +17,8 @@ const APP_ERROR_KINDS: readonly AppErrorKind[] = [
   "probe",
   "io",
   "config",
+  "account",
+  "network",
   "unknown",
 ];
 
