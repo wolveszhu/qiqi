@@ -25,13 +25,12 @@ pub async fn batch(
         return Err(ApiError::BadRequest("anonymous_id 不能为空".to_string()));
     }
     // 防御：anonymous_id 必须属于当前用户，防止跨用户写入。
-    let owner: Option<u64> =
-        sqlx::query_scalar("SELECT id FROM users WHERE anonymous_id = ?")
-            .bind(&req.anonymous_id)
-            .fetch_optional(&state.db)
-            .await?;
+    let owner: Option<u64> = sqlx::query_scalar("SELECT id FROM users WHERE anonymous_id = ?")
+        .bind(&req.anonymous_id)
+        .fetch_optional(&state.db)
+        .await?;
     match owner {
-        Some(id) if id == user_id => {}
+        Some(id) if id == user_id => {},
         _ => return Err(ApiError::BadRequest("anonymous_id 与当前用户不匹配".to_string())),
     }
     let resp = usage::ingest_batch(&state, user_id, &req.anonymous_id, &req.records).await?;
@@ -50,9 +49,7 @@ pub async fn summary(
     AuthUser { user_id }: AuthUser,
     Query(query): Query<SummaryQuery>,
 ) -> ApiResult<Json<SummaryResponse>> {
-    let period = query
-        .period_key
-        .unwrap_or_else(|| chrono::Utc::now().format("%Y-%m").to_string());
+    let period = query.period_key.unwrap_or_else(|| chrono::Utc::now().format("%Y-%m").to_string());
     if !usage::is_valid_period(&period) {
         return Err(ApiError::BadRequest("period_key 格式应为 YYYY-MM".to_string()));
     }

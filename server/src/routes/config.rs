@@ -5,7 +5,7 @@ use axum::http::HeaderMap;
 use axum::Json;
 use serde::{Deserialize, Serialize};
 
-use crate::error::{ApiResult, ApiError};
+use crate::error::{ApiError, ApiResult};
 use crate::middleware::auth::AuthUser;
 use crate::services::credentials;
 use crate::state::AppState;
@@ -25,9 +25,7 @@ pub struct LlmDefaultsResponse {
 }
 
 /// 获取全局默认 LLM 配置（公开，不含密钥）。
-pub async fn llm_defaults(
-    State(state): State<AppState>,
-) -> ApiResult<Json<LlmDefaultsResponse>> {
+pub async fn llm_defaults(State(state): State<AppState>) -> ApiResult<Json<LlmDefaultsResponse>> {
     let rows: Vec<(String, String, String, i8)> =
         sqlx::query_as("SELECT provider_id, base_url, model, is_default FROM llm_configs WHERE user_id IS NULL ORDER BY is_default DESC, provider_id")
             .fetch_all(&state.db)
@@ -59,16 +57,10 @@ pub async fn get_credentials(
     AuthUser { user_id }: AuthUser,
     Query(query): Query<CredentialsQuery>,
     headers: HeaderMap,
-) -> ApiResult<(
-    [(axum::http::HeaderName, &'static str); 1],
-    Json<credentials::CredentialsResponse>,
-)> {
-    let fields: Vec<String> = query
-        .fields
-        .split(',')
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .collect();
+) -> ApiResult<([(axum::http::HeaderName, &'static str); 1], Json<credentials::CredentialsResponse>)>
+{
+    let fields: Vec<String> =
+        query.fields.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
     if fields.is_empty() {
         return Err(ApiError::BadRequest("fields 不能为空".to_string()));
     }
@@ -79,7 +71,12 @@ pub async fn get_credentials(
         .unwrap_or("unknown");
 
     let resp = credentials::fetch_credentials(
-        &state, user_id, &query.scope, &query.provider_id, &fields, Some(ip),
+        &state,
+        user_id,
+        &query.scope,
+        &query.provider_id,
+        &fields,
+        Some(ip),
     )
     .await?;
     Ok(([(axum::http::header::CACHE_CONTROL, "no-store")], Json(resp)))

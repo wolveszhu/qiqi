@@ -67,9 +67,9 @@ impl ApiError {
     fn status_code(&self) -> StatusCode {
         match self {
             ApiError::BadRequest(_) => StatusCode::BAD_REQUEST,
-            ApiError::Unauthorized | ApiError::InvalidToken | ApiError::InvalidTokenWithReason(_) => {
-                StatusCode::UNAUTHORIZED
-            }
+            ApiError::Unauthorized
+            | ApiError::InvalidToken
+            | ApiError::InvalidTokenWithReason(_) => StatusCode::UNAUTHORIZED,
             ApiError::InvalidRefreshToken => StatusCode::UNAUTHORIZED,
             ApiError::NotFound => StatusCode::NOT_FOUND,
             ApiError::Conflict(_) => StatusCode::CONFLICT,
@@ -77,7 +77,7 @@ impl ApiError {
             ApiError::InvalidCode => StatusCode::BAD_REQUEST,
             ApiError::Mail(_) | ApiError::Crypto(_) | ApiError::Internal(_) => {
                 StatusCode::INTERNAL_SERVER_ERROR
-            }
+            },
             ApiError::Database(e) => match e {
                 sqlx::Error::RowNotFound => StatusCode::NOT_FOUND,
                 _ => StatusCode::INTERNAL_SERVER_ERROR,

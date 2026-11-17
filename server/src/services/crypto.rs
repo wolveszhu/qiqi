@@ -12,9 +12,7 @@ use crate::error::{ApiError, ApiResult};
 /// 解码 base64 主密钥（供配置与服务共用）。
 pub fn decode_key(b64: &str) -> ApiResult<Vec<u8>> {
     use base64::{engine::general_purpose::STANDARD, Engine};
-    STANDARD
-        .decode(b64)
-        .map_err(|e| ApiError::Crypto(format!("主密钥 base64 解码失败: {e}")))
+    STANDARD.decode(b64).map_err(|e| ApiError::Crypto(format!("主密钥 base64 解码失败: {e}")))
 }
 
 /// 计算输入的 SHA-256 十六进制摘要。
@@ -26,8 +24,7 @@ pub fn sha256_hex(input: &str) -> String {
 
 /// 用 32 字节主密钥构造 AES-256-GCM 密码器。
 pub fn aes_cipher(key: &[u8]) -> ApiResult<Aes256Gcm> {
-    Aes256Gcm::new_from_slice(key)
-        .map_err(|_| ApiError::Crypto("凭据主密钥长度无效".to_string()))
+    Aes256Gcm::new_from_slice(key).map_err(|_| ApiError::Crypto("凭据主密钥长度无效".to_string()))
 }
 
 /// AES-256-GCM 加密：返回 (密文含 tag, 12 字节 nonce)。
@@ -66,9 +63,7 @@ pub fn random_token_hex() -> String {
 pub fn random_name_suffix() -> String {
     const ALPHABET: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789";
     let mut rng = rand::thread_rng();
-    (0..8)
-        .map(|_| ALPHABET[rng.gen_range(0..ALPHABET.len())] as char)
-        .collect()
+    (0..8).map(|_| ALPHABET[rng.gen_range(0..ALPHABET.len())] as char).collect()
 }
 
 #[cfg(test)]

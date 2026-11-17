@@ -48,10 +48,8 @@ impl Mailer {
             .body(body)
             .map_err(|e| ApiError::Mail(format!("构造邮件失败: {e}")))?;
 
-        let creds = Credentials::new(
-            self.config.smtp_user.clone(),
-            self.config.smtp_password.clone(),
-        );
+        let creds =
+            Credentials::new(self.config.smtp_user.clone(), self.config.smtp_password.clone());
 
         // 465 为 implicit TLS（smtps），其余（如 587）为 STARTTLS（smtp）。
         let scheme = if self.config.smtp_port == 465 { "smtps" } else { "smtp" };
@@ -62,10 +60,7 @@ impl Mailer {
                 .credentials(creds)
                 .build();
 
-        mailer
-            .send(email)
-            .await
-            .map_err(|e| ApiError::Mail(format!("SMTP 发送失败: {e}")))?;
+        mailer.send(email).await.map_err(|e| ApiError::Mail(format!("SMTP 发送失败: {e}")))?;
         Ok(())
     }
 }

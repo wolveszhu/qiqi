@@ -19,16 +19,16 @@ pub struct AuthUser {
 impl FromRequestParts<AppState> for AuthUser {
     type Rejection = ApiError;
 
-    async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, Self::Rejection> {
+    async fn from_request_parts(
+        parts: &mut Parts,
+        state: &AppState,
+    ) -> Result<Self, Self::Rejection> {
         let header = parts
             .headers
             .get(axum::http::header::AUTHORIZATION)
             .and_then(|v| v.to_str().ok())
             .ok_or(ApiError::InvalidToken)?;
-        let token = header
-            .strip_prefix("Bearer ")
-            .ok_or(ApiError::InvalidToken)?
-            .trim();
+        let token = header.strip_prefix("Bearer ").ok_or(ApiError::InvalidToken)?.trim();
         let user_id = verify_access_token(&state.config, token)?;
         Ok(Self { user_id })
     }

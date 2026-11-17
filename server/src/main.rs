@@ -25,7 +25,9 @@ use crate::state::AppState;
 #[tokio::main]
 async fn main() -> ApiResult<()> {
     tracing_subscriber::registry()
-        .with(tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()))
+        .with(
+            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()),
+        )
         .with(tracing_subscriber::fmt::layer())
         .init();
 
@@ -37,13 +39,7 @@ async fn main() -> ApiResult<()> {
     info!("database migrated");
 
     let cors = CorsLayer::new()
-        .allow_origin(
-            config
-                .cors_origins
-                .iter()
-                .filter_map(|s| s.parse().ok())
-                .collect::<Vec<_>>(),
-        )
+        .allow_origin(config.cors_origins.iter().filter_map(|s| s.parse().ok()).collect::<Vec<_>>())
         .allow_methods(Any)
         .allow_headers(Any);
 
@@ -81,7 +77,7 @@ async fn shutdown_signal() {
         match tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
             Ok(mut s) => {
                 s.recv().await;
-            }
+            },
             Err(e) => tracing::warn!(error = %e, "terminate listener failed"),
         }
     };

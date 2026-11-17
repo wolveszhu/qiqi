@@ -3,9 +3,9 @@
 //! 依据：实施计划 §2.3 —— 以 `(anonymous_id, source_id)` 唯一键去重；
 //! 仅 `tier='builtin'` 上云（调用方保证）；明细 `error` 原文不上云，只传脱敏类别。
 
+use chrono::Utc;
 use redis::AsyncCommands;
 use serde::{Deserialize, Serialize};
-use chrono::Utc;
 
 use crate::error::{ApiError, ApiResult};
 use crate::state::AppState;
@@ -36,9 +36,15 @@ pub struct UsageRecord {
     pub error_kind: Option<String>,
 }
 
-fn default_platform() -> String { "unknown".to_string() }
-fn default_token_source() -> String { "api".to_string() }
-fn default_ok() -> bool { true }
+fn default_platform() -> String {
+    "unknown".to_string()
+}
+fn default_token_source() -> String {
+    "api".to_string()
+}
+fn default_ok() -> bool {
+    true
+}
 
 /// 批量上云响应。
 #[derive(Debug, Serialize)]
@@ -74,7 +80,6 @@ mod tests {
         assert!(!is_valid_period("abcd-ef"));
     }
 }
-
 
 /// 幂等批量写入用量明细，并增量更新月度汇总。
 ///
@@ -162,11 +167,7 @@ pub struct SummaryResponse {
 }
 
 /// 读取月度汇总（Redis 命中优先，未命中查库并回填）。
-pub async fn summary(
-    state: &AppState,
-    user_id: u64,
-    period: &str,
-) -> ApiResult<SummaryResponse> {
+pub async fn summary(state: &AppState, user_id: u64, period: &str) -> ApiResult<SummaryResponse> {
     let mut redis = state.redis.clone();
     let cache_key = summary_cache_key(user_id, period);
     let cached: Option<String> = redis.get(&cache_key).await?;
@@ -176,12 +177,13 @@ pub async fn summary(
         }
     }
 
-    let row: Option<(i64, i64, i64)> =
-        sqlx::query_as("SELECT granted, used, requests FROM usage_monthly WHERE user_id = ? AND period_key = ?")
-            .bind(user_id)
-            .bind(period)
-            .fetch_optional(&state.db)
-            .await?;
+    let row: Option<(i64, i64, i64)> = sqlx::query_as(
+        "SELECT granted, used, requests FROM usage_monthly WHERE user_id = ? AND period_key = ?",
+    )
+    .bind(user_id)
+    .bind(period)
+    .fetch_optional(&state.db)
+    .await?;
     let (granted, used, requests) = row.unwrap_or((0, 0, 0));
     let resp = SummaryResponse { period_key: period.to_string(), granted, used, requests };
     if let Ok(json) = serde_json::to_string(&resp) {

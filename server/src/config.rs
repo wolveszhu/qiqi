@@ -117,9 +117,7 @@ fn env_or(name: &str, default: &str) -> String {
 
 fn parse_or<T: std::str::FromStr>(name: &str, default: T) -> Result<T, String> {
     match env::var(name) {
-        Ok(v) => v
-            .parse::<T>()
-            .map_err(|_| format!("环境变量 {name} 格式错误")),
+        Ok(v) => v.parse::<T>().map_err(|_| format!("环境变量 {name} 格式错误")),
         Err(_) => Ok(default),
     }
 }

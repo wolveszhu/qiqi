@@ -137,7 +137,11 @@ pub async fn fetch_credentials(
     .execute(&state.db)
     .await?;
 
-    Ok(CredentialsResponse { scope: scope.to_string(), provider_id: provider_id.to_string(), fields: out })
+    Ok(CredentialsResponse {
+        scope: scope.to_string(),
+        provider_id: provider_id.to_string(),
+        fields: out,
+    })
 }
 
 /// 凭据字段白名单（防止客户端枚举任意数据库列）。

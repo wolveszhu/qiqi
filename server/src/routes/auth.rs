@@ -150,8 +150,10 @@ pub async fn register(
     verify_code(&state, &email, "register", &req.code).await?;
 
     // 邮箱唯一性：已注册则冲突。
-    let exists: Option<u64> =
-        sqlx::query_scalar("SELECT id FROM users WHERE email = ?").bind(&email).fetch_optional(&state.db).await?;
+    let exists: Option<u64> = sqlx::query_scalar("SELECT id FROM users WHERE email = ?")
+        .bind(&email)
+        .fetch_optional(&state.db)
+        .await?;
     if exists.is_some() {
         return Err(ApiError::Conflict("邮箱已注册".to_string()));
     }
@@ -230,8 +232,10 @@ pub async fn reset_password(
     let email = EmailProvider.normalize(&req.email).await?;
     verify_code(&state, &email, "reset", &req.code).await?;
 
-    let user_id: Option<u64> =
-        sqlx::query_scalar("SELECT id FROM users WHERE email = ?").bind(&email).fetch_optional(&state.db).await?;
+    let user_id: Option<u64> = sqlx::query_scalar("SELECT id FROM users WHERE email = ?")
+        .bind(&email)
+        .fetch_optional(&state.db)
+        .await?;
     let user_id = user_id.ok_or(ApiError::NotFound)?;
     let hash = hash_password(&req.new_password)?;
     let mut tx = state.db.begin().await?;
@@ -245,11 +249,13 @@ pub async fn reset_password(
         .execute(&mut *tx)
         .await?;
     tx.commit().await?;
-    sqlx::query("INSERT INTO audit_logs (user_id, action, target) VALUES (?, 'auth.reset_password', ?)")
-        .bind(user_id)
-        .bind(&email)
-        .execute(&state.db)
-        .await?;
+    sqlx::query(
+        "INSERT INTO audit_logs (user_id, action, target) VALUES (?, 'auth.reset_password', ?)",
+    )
+    .bind(user_id)
+    .bind(&email)
+    .execute(&state.db)
+    .await?;
     Ok(Json(OkResponse { ok: true }))
 }
 
@@ -263,11 +269,5 @@ pub async fn me(
             .bind(user_id)
             .fetch_one(&state.db)
             .await?;
-    Ok(Json(MeResponse {
-        user_id,
-        email: row.0,
-        display_name: row.1,
-        anonymous_id: row.2,
-    }))
+    Ok(Json(MeResponse { user_id, email: row.0, display_name: row.1, anonymous_id: row.2 }))
 }
-

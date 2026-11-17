@@ -13,8 +13,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::config::Config;
 use crate::error::{ApiError, ApiResult};
-use crate::state::AppState;
 use crate::services::crypto::{random_token_hex, sha256_hex};
+use crate::state::AppState;
 
 /// 令牌对（下发给客户端）。
 #[derive(Debug, Serialize)]
@@ -47,9 +47,7 @@ pub fn hash_password(password: &str) -> ApiResult<String> {
 /// 校验密码与 PHC 哈希是否匹配。
 pub fn verify_password(password: &str, phc: &str) -> bool {
     match PasswordHash::new(phc) {
-        Ok(parsed) => Argon2::default()
-            .verify_password(password.as_bytes(), &parsed)
-            .is_ok(),
+        Ok(parsed) => Argon2::default().verify_password(password.as_bytes(), &parsed).is_ok(),
         Err(_) => false,
     }
 }
@@ -59,12 +57,8 @@ pub fn issue_access_token(config: &Config, user_id: u64) -> ApiResult<String> {
     let now = Utc::now().timestamp();
     let exp = now + config.jwt_access_ttl_secs as i64;
     let claims = Claims { sub: user_id.to_string(), exp, iat: now };
-    encode(
-        &Header::default(),
-        &claims,
-        &EncodingKey::from_secret(config.jwt_secret.as_bytes()),
-    )
-    .map_err(ApiError::from)
+    encode(&Header::default(), &claims, &EncodingKey::from_secret(config.jwt_secret.as_bytes()))
+        .map_err(ApiError::from)
 }
 
 /// 校验 access token，返回 user id。
@@ -75,25 +69,21 @@ pub fn verify_access_token(config: &Config, token: &str) -> ApiResult<u64> {
         &Validation::default(),
     )
     .map_err(ApiError::from)?;
-    data.claims
-        .sub
-        .parse::<u64>()
-        .map_err(|_| ApiError::InvalidToken)
+    data.claims.sub.parse::<u64>().map_err(|_| ApiError::InvalidToken)
 }
 
 /// 为指定用户签发一对令牌，并把 refresh token 的哈希写入数据库。
 pub async fn issue_token_pair(state: &AppState, user_id: u64) -> ApiResult<TokenPair> {
     let access = issue_access_token(&state.config, user_id)?;
     let refresh = random_token_hex();
-    let expires_at = Utc::now().naive_utc() + Duration::seconds(state.config.jwt_refresh_ttl_secs as i64);
-    sqlx::query(
-        "INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES (?, ?, ?)",
-    )
-    .bind(user_id)
-    .bind(sha256_hex(&refresh))
-    .bind(expires_at)
-    .execute(&state.db)
-    .await?;
+    let expires_at =
+        Utc::now().naive_utc() + Duration::seconds(state.config.jwt_refresh_ttl_secs as i64);
+    sqlx::query("INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES (?, ?, ?)")
+        .bind(user_id)
+        .bind(sha256_hex(&refresh))
+        .bind(expires_at)
+        .execute(&state.db)
+        .await?;
 
     Ok(TokenPair {
         access_token: access,
