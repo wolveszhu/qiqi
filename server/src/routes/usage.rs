@@ -53,7 +53,7 @@ pub async fn summary(
     let period = query
         .period_key
         .unwrap_or_else(|| chrono::Utc::now().format("%Y-%m").to_string());
-    if period.len() != 7 || !period.contains('-') {
+    if !usage::is_valid_period(&period) {
         return Err(ApiError::BadRequest("period_key 格式应为 YYYY-MM".to_string()));
     }
     let resp = usage::summary(&state, user_id, &period).await?;

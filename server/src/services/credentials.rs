@@ -105,12 +105,11 @@ pub async fn fetch_credentials(
     let _: () = redis.set_ex(&rl_key, "1", 10u64).await?;
 
     // 字段白名单：仅允许已知凭据字段，防止枚举数据库字段。
-    const ALLOWED: &[&str] = &["apiKey", "appId", "apiSecret", "secret"];
     let key = decode_key(&state.config.credential_key_b64)?;
     let cipher = aes_cipher(&key)?;
     let mut out = Vec::new();
     for field in fields {
-        if !ALLOWED.contains(&field.as_str()) {
+        if !is_allowed_field(field) {
             continue;
         }
         let row: Option<(Vec<u8>, Vec<u8>)> = sqlx::query_as(
@@ -139,4 +138,38 @@ pub async fn fetch_credentials(
     .await?;
 
     Ok(CredentialsResponse { scope: scope.to_string(), provider_id: provider_id.to_string(), fields: out })
+}
+
+/// 凭据字段白名单（防止客户端枚举任意数据库列）。
+pub fn is_allowed_field(field: &str) -> bool {
+    matches!(field, "apiKey" | "appId" | "apiSecret" | "secret")
+}
+
+/// scope 是否合法。
+pub fn is_valid_scope(scope: &str) -> bool {
+    scope == "llm" || scope == "translate"
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn field_whitelist_blocks_unknown_fields() {
+        assert!(is_allowed_field("apiKey"));
+        assert!(is_allowed_field("appId"));
+        assert!(is_allowed_field("apiSecret"));
+        assert!(!is_allowed_field("id"));
+        assert!(!is_allowed_field("ciphertext"));
+        assert!(!is_allowed_field("nonce"));
+        assert!(!is_allowed_field(""));
+    }
+
+    #[test]
+    fn scope_validation() {
+        assert!(is_valid_scope("llm"));
+        assert!(is_valid_scope("translate"));
+        assert!(!is_valid_scope("email"));
+        assert!(!is_valid_scope(""));
+    }
 }

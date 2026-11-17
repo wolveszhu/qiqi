@@ -53,6 +53,29 @@ fn summary_cache_key(user_id: u64, period: &str) -> String {
     format!("qiqi:usage:summary:{user_id}:{period}")
 }
 
+/// 周期键格式校验：`YYYY-MM`（长度 7、第 5 位为 '-'、其余均为数字）。
+pub fn is_valid_period(period: &str) -> bool {
+    let bytes = period.as_bytes();
+    bytes.len() == 7
+        && bytes[4] == b'-'
+        && bytes[..4].iter().chain(&bytes[5..]).all(|b| b.is_ascii_digit())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn period_validation() {
+        assert!(is_valid_period("2026-11"));
+        assert!(!is_valid_period("2026-1"));
+        assert!(!is_valid_period("202611"));
+        assert!(!is_valid_period(""));
+        assert!(!is_valid_period("abcd-ef"));
+    }
+}
+
+
 /// 幂等批量写入用量明细，并增量更新月度汇总。
 ///
 /// 用 `INSERT ... ON DUPLICATE KEY UPDATE source_id = source_id`（无副作用）实现去重；
