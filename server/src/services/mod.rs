@@ -1,1 +1,6 @@
-//! 业务服务层（S2/S3 实现：auth / mailer / identity / crypto / usage）。
+//! 业务服务层：auth / mailer / identity / crypto（S3 补 credentials / usage）。
+
+pub mod auth;
+pub mod crypto;
+pub mod identity;
+pub mod mailer;

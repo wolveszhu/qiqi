@@ -1,1 +1,3 @@
-//! 中间件（S2 实现：Bearer JWT 提取器与鉴权）。
+//! 中间件：Bearer JWT 提取器与鉴权。
+
+pub mod auth;
