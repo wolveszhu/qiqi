@@ -16,7 +16,8 @@ withDefaults(
       | "memory"
       | "about"
       | "general"
-      | "translate";
+      | "translate"
+      | "account";
     hasUpdate?: boolean;
   }>(),
   { active: "avatar", hasUpdate: false },
@@ -34,7 +35,8 @@ const emit = defineEmits<{
       | "memory"
       | "about"
       | "general"
-      | "translate",
+      | "translate"
+      | "account",
   ): void;
 }>();
 
@@ -49,6 +51,7 @@ const items = [
   { key: "memory" },
   { key: "translate" },
   { key: "general" },
+  { key: "account" },
   { key: "about" },
 ] as const;
 </script>

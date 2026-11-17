@@ -23,6 +23,7 @@ import DndPanel from "./panels/DndPanel.vue";
 import LlmPanel from "./panels/LlmPanel.vue";
 import MemoryPanel from "./panels/MemoryPanel.vue";
 import AboutPanel from "./panels/AboutPanel.vue";
+import AccountPanel from "./panels/AccountPanel.vue";
 import GeneralPanel from "./panels/GeneralPanel.vue";
 import TranslatePanel from "./panels/TranslatePanel.vue";
 import AppToast from "../../components/ui/AppToast.vue";
@@ -40,7 +41,8 @@ type PanelKey =
   | "memory"
   | "about"
   | "general"
-  | "translate";
+  | "translate"
+  | "account";
 
 const active = ref<PanelKey>("avatar");
 const unlisteners: UnlistenFn[] = [];
@@ -123,6 +125,7 @@ onUnmounted((): void => {
           <MemoryPanel v-else-if="active === 'memory'" />
           <GeneralPanel v-else-if="active === 'general'" />
           <TranslatePanel v-else-if="active === 'translate'" />
+          <AccountPanel v-else-if="active === 'account'" />
           <AboutPanel v-else />
         </KeepAlive>
       </main>
