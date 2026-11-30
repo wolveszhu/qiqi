@@ -23,17 +23,6 @@ pub const KEY_USER: &str = "sqlcipher-key";
 /// 端点部署后仅改此常量（单点）。
 pub const EMBEDDED_QUOTA_BASE_URL: &str = "https://qiqi-quota.workers.dev/v1";
 
-/// 账户服务端地址（单点；部署时可用环境变量 QIQI_SERVER_BASE_URL 覆盖）。
-///
-/// 客户端只经此 API 访问服务端 MySQL/Redis，绝不直连数据库（实施计划 §1.2）。
-pub fn server_base_url() -> String {
-    std::env::var("QIQI_SERVER_BASE_URL")
-        .unwrap_or_else(|_| "http://127.0.0.1:3001".to_string())
-}
-
-/// 应用名称（默认用户名的前缀；与 tauri.conf.json productName 一致）。
-pub const APP_NAME: &str = "七七";
-
 // ---------- C4 对话管道常量 ----------
 
 /// Embedding 模型（勘误 #8：复用 memory 档 OpenAI 兼容接口；1536 维匹配 EMBEDDING_DIM）。

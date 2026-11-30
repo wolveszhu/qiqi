@@ -803,8 +803,6 @@ fn emit_error(app: &AppHandle, session_id: &str, e: &AppError) {
         AppError::Probe(_) => "probe",
         AppError::Io(_) => "io",
         AppError::Config(_) => "config",
-        AppError::Account(_) => "account",
-        AppError::Network(_) => "network",
     };
     let _ = app.emit(
         "chat:stream:error",

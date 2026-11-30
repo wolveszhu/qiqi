@@ -15,7 +15,6 @@ mod i18n;
 pub mod llm;
 mod proactive;
 mod probe;
-pub mod services;
 mod window;
 
 pub mod commands;
@@ -229,15 +228,6 @@ pub fn run() {
             commands::translate::translate_delete_custom_provider,
             commands::translate::translate_move_custom_provider,
             commands::translate::translate_list_builtin_providers,
-            commands::account::account_status,
-            commands::account::account_send_code,
-            commands::account::account_register,
-            commands::account::account_login,
-            commands::account::account_reset_password,
-            commands::account::account_logout,
-            commands::account::account_sync_usage,
-            commands::account::account_llm_defaults,
-            commands::account::account_get_credentials,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

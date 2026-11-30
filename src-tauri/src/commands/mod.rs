@@ -8,7 +8,6 @@
 //! 已实装：window（B1 临时通道，C2 扩展）、settings/pet/chat/memory（B5）；
 //! TODO(C2/C6): probe.rs 命令（探针快照、proactive_generate）落位。
 
-pub mod account;
 pub mod chat;
 pub mod custom_avatar;
 pub mod memory;
