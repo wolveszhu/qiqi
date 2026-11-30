@@ -1,5 +1,6 @@
 ---
 layout: page
+description: "Qiqi is a digital life living on your Windows desktop — with personality, memory and initiative. Discover dual-window pet, jelly physics, affection growth, AI chat with local memory and encrypted privacy."
 ---
 
 <Hero

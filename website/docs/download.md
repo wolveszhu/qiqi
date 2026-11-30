@@ -1,3 +1,8 @@
+---
+title: 免费下载
+description: 下载七七桌面数字生命 AI 桌宠 Windows 安装包（MSI），支持 Windows 10/11，可用内置体验额度或自备 API Key，数据全程本地 SQLCipher 加密。
+---
+
 # 下载
 
 <DownloadBox />

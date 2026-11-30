@@ -1,3 +1,8 @@
+---
+title: Changelog
+description: "Version history of Qiqi, the AI desktop pet — release notes and fixes for v0.1.2, v0.1.1 and v0.1.0."
+---
+
 # Changelog
 
 ## v0.1.2 · 2026-11-16

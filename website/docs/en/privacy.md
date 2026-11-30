@@ -1,3 +1,8 @@
+---
+title: Privacy & About
+description: "Qiqi is local-first and privacy-first: memories encrypted with SQLCipher, API keys stored only on your machine, no active screenshots, open source with Tauri 2 and Vue 3."
+---
+
 # Privacy & About
 
 Qiqi's design philosophy is simple: **your data belongs to you, and only to you.**

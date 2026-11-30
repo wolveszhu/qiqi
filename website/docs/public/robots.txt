@@ -1,4 +1,12 @@
+# 七七官网 robots.txt
+# 百度搜索资源平台：https://ziyuan.baidu.com
+# 注意：百度统计代码只做流量统计，不能替代站点所有权验证。
+
 User-agent: *
+Allow: /
+
+# 显式放行百度官方抓取，避免被误配置为屏蔽。
+User-agent: Baiduspider
 Allow: /
 
 Sitemap: https://qiqi.bootai.work/sitemap.xml

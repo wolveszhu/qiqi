@@ -1,3 +1,8 @@
+---
+title: FAQ
+description: "Qiqi desktop pet FAQ — pricing, edge snap and Snap Silence, reveal ratio, data safety, resource usage, supported platforms, avatar switching, selection translation and how to quit."
+---
+
 # FAQ
 
 ### Is Qiqi free?

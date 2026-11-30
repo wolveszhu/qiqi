@@ -1,3 +1,8 @@
+---
+title: Download
+description: "Download the Qiqi AI desktop pet installer for Windows 10/11. Use the built-in trial quota or your own API key, with all memory encrypted locally by SQLCipher."
+---
+
 # Download
 
 <DownloadBox />

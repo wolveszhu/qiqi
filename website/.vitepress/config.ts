@@ -1,9 +1,15 @@
 import { defineConfig } from "vitepress";
+import type { HeadConfig } from "vitepress";
 
 // 站点配置：中英双语，默认中文（root = zh），英文在 /en/。
 // 所有自定义代码仅位于 website/，对应用零依赖。
 const repo = "https://github.com/wolveszhu/qiqi";
 const siteUrl = "https://qiqi.bootai.work";
+
+// 百度搜索资源平台「HTML标签验证」的 content 值：在 ziyuan.baidu.com 添加站点后获取。
+// 百度统计代码只做流量统计，不能替代站点所有权验证（其导入验证方式已下线）；
+// 百度会定期复查此标签，验证通过后请保留。留空则不输出，拿到 token 后填入并重新构建即可。
+const baiduSiteVerification = "";
 
 // 根据页面相对路径推导 clean URL 形式的 canonical / hreflang 地址。
 function canonicalOf(relativePath: string): string {
@@ -27,15 +33,33 @@ var _hmt = _hmt || [];
 // 结构化数据：SoftwareApplication（提升搜索引擎对「桌面应用」的理解与富媒体展示）。
 const appJsonLd = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "七七 · 桌面数字生命",
-  operatingSystem: "Windows",
-  applicationCategory: "DesktopApplication",
-  description:
-    "七七是一款住在你桌面上的数字生命与 AI 桌宠：有性格、有记忆、有主动性，会主动找你说话，支持好感度进化、本地加密与双窗口桌宠。",
-  url: siteUrl,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
-  author: { "@type": "Organization", name: "qiqi" },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      url: siteUrl,
+      name: "七七 · 桌面数字生命与 AI 桌宠",
+      inLanguage: "zh-CN",
+      publisher: { "@id": siteUrl + "/#organization" },
+    },
+    {
+      "@type": "Organization",
+      "@id": siteUrl + "/#organization",
+      name: "qiqi",
+      url: siteUrl,
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "七七 · 桌面数字生命",
+      operatingSystem: "Windows",
+      applicationCategory: "DesktopApplication",
+      description:
+        "七七是一款住在你桌面上的数字生命与 AI 桌宠：有性格、有记忆、有主动性，会主动找你说话，支持好感度进化、本地加密与双窗口桌宠。",
+      url: siteUrl,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
+      author: { "@id": siteUrl + "/#organization" },
+    },
+  ],
 });
 
 export default defineConfig({
@@ -69,6 +93,11 @@ export default defineConfig({
     ["meta", { name: "application-name", content: "七七" }],
     ["meta", { name: "theme-color", content: "#FFF6E9" }],
     ["meta", { name: "robots", content: "index,follow,max-image-preview:large" }],
+    ...(baiduSiteVerification
+      ? ([
+          ["meta", { name: "baidu-site-verification", content: baiduSiteVerification }],
+        ] as HeadConfig[])
+      : []),
     // ---- Open Graph ----
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:site_name", content: "七七 · 桌面数字生命" }],
@@ -81,7 +110,8 @@ export default defineConfig({
           "住在你桌面上的数字生命与 AI 桌宠：有性格、有记忆、有主动性，支持好感度进化、本地加密与双窗口桌宠。",
       },
     ],
-    ["meta", { property: "og:image", content: "/og.png" }],
+    // 社交/搜索抓取器不会带上站点前缀，分享图必须是绝对 URL。
+    ["meta", { property: "og:image", content: siteUrl + "/og.png" }],
     ["meta", { property: "og:locale", content: "zh_CN" }],
     ["meta", { property: "og:locale:alternate", content: "en_US" }],
     // ---- Twitter Card ----
@@ -95,19 +125,18 @@ export default defineConfig({
           "住在你桌面上的数字生命与 AI 桌宠：有性格、有记忆、有主动性，支持好感度进化、本地加密与双窗口桌宠。",
       },
     ],
-    ["meta", { name: "twitter:image", content: "/og.png" }],
+    ["meta", { name: "twitter:image", content: siteUrl + "/og.png" }],
     // ---- 结构化数据 ----
     ["script", { type: "application/ld+json" }, appJsonLd],
     // ---- 百度统计 ----
     ["script", {}, baiduTongji],
   ],
   // 按页面动态生成 canonical / og:url / hreflang 交替链接（双语 SEO 关键项）。
-  transformHead: (ctx: any) => {
-    const pd = ctx.pageData ?? ctx.page;
-    const rel: string = pd?.filePathRelative || pd?.relativePath || ctx.page || "";
+  // 只返回本页新增项：VitePress 会与站点级 head 合并，若把 ctx.head 整体返回，
+  // 全局标签会在最终 HTML 里出现两次（旧构建里 canonical / og 标签重复即此原因）。
+  transformHead: (ctx) => {
+    const rel: string = ctx.pageData?.filePathRelative || ctx.page || "";
     const url = canonicalOf(rel);
-    ctx.head.push(["link", { rel: "canonical", href: url }]);
-    ctx.head.push(["meta", { property: "og:url", content: url }]);
 
     const altPath = rel.startsWith("en/")
       ? rel.replace(/^en\//, "")
@@ -115,9 +144,14 @@ export default defineConfig({
         ? "en/index.md"
         : "en/" + rel;
     const altUrl = canonicalOf(altPath);
-    ctx.head.push(["link", { rel: "alternate", hreflang: "en", href: altUrl }]);
-    ctx.head.push(["link", { rel: "alternate", hreflang: "zh-CN", href: url }]);
-    return ctx.head;
+
+    const head: HeadConfig[] = [
+      ["link", { rel: "canonical", href: url }],
+      ["meta", { property: "og:url", content: url }],
+      ["link", { rel: "alternate", hreflang: "en", href: altUrl }],
+      ["link", { rel: "alternate", hreflang: "zh-CN", href: url }],
+    ];
+    return head;
   },
   locales: {
     root: {
