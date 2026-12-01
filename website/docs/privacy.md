@@ -1,25 +1,20 @@
----
-title: 隐私与关于
-description: 七七坚持本地优先与隐私至上：记忆数据经 SQLCipher 全库 AES 加密，API Key 仅本地加密存储，无主动截图，基于 Tauri 2 + Vue 3 开源构建。
----
+# Privacy & About
 
-# 隐私与关于
+Qiqi's design philosophy is simple: **your data belongs to you, and only to you.**
 
-七七的设计哲学很简单：**你的数据属于你，且只属于你。**
+## Our privacy commitments
 
-## 我们坚持的隐私底线
+- **Local first**: all memories, conversations, fact summaries, and settings live in a SQLite database on your machine.
+- **Full-database encryption**: the database is encrypted with SQLCipher (full AES), with the key held by your system credentials.
+- **Keys never shipped**: the AI chat API key and built-in service credentials are managed on the Rust side and stored only via local encryption — never written in plaintext to frontend code, local storage, or any config file. Chat and selection translation use separate credential chains.
+- **No networking by default**: except for AI chat you initiate, selection translation and optional web search, Qiqi sends nothing outward.
+- **No active screenshots**: the MVP never adopts active screenshot capabilities that could touch screen privacy.
 
-- **本地优先**：所有记忆、对话、事实摘要与设置都保存在你本机的 SQLite 数据库中。
-- **全库加密**：数据库使用 SQLCipher 进行全库 AES 加密，密钥由你的系统凭据保管。
-- **密钥不下发**：AI 对话的 API Key 与内置服务凭据仅经 Rust 侧管理、本地加密存储，绝不明文写入前端代码、本地存储或任何配置文件；对话与划词翻译使用各自独立的凭据链路。
-- **默认不联网**：除你主动发起的 AI 对话、划词翻译与（可选的）联网搜索请求外，七七不会向外发送任何数据。
-- **无主动截图**：MVP 阶段绝不接入主动截图等可能触及屏幕隐私的能力。
+## About the project
 
-## 关于本项目
+Qiqi is an open-source desktop digital pet built with **Tauri 2 + Vue 3 + TypeScript + PIXI.js**. It uses a "Rust system shell + WebView presentation layer" two-process architecture, refined by the community through "solo full-stack + AI pair programming".
 
-七七是一个基于 **Tauri 2 + Vue 3 + TypeScript + PIXI.js** 构建的开源桌面数字宠物。它采用「Rust 系统外壳 + WebView 表现层」的双进程架构，由社区以「单人全栈 + AI 结对编程」的方式持续打磨。
+- Repository: <https://github.com/wolveszhu/qiqi>
+- License: see the repository LICENSE
 
-- 项目地址：<https://github.com/wolveszhu/qiqi>
-- 协议：详见仓库 LICENSE
-
-如果你认同「本地优先、隐私至上」的理念，欢迎参与共建。
+If you share the "local-first, privacy-first" belief, we welcome you to build it together.

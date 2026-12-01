@@ -1,8 +1,3 @@
----
-title: Features
-description: "Explore Qiqi desktop pet features: dual-window pet, jelly physics, affection growth, AI chat with memory recall, proactive moments, edge snap, selection translation and web search."
----
-
 # Features
 
 Qiqi is more than an icon — it is a digital life living on your desktop. Here are its core abilities.

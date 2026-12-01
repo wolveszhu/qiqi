@@ -1,24 +1,19 @@
----
-title: 功能介绍
-description: 七七桌宠核心功能：双窗口桌宠、果冻物理交互、好感度进化、AI 对话与记忆召回、主动互动、边缘吸附与贴边静默、划词翻译及联网搜索。
----
+# Features
 
-# 功能介绍
-
-七七不只是个图标，而是一个住在你桌面上的数字生命。下面是它的核心能力。
+Qiqi is more than an icon — it is a digital life living on your desktop. Here are its core abilities.
 
 <FeatureGrid :features="[
-  { emoji: '🪟', title: '双窗口桌宠', image: '/screens/zhuochong.png', desc: '屏幕角落里透明、置顶、不打扰任务栏的小窗口，只渲染可爱的角色与对话气泡；独立的设置面板承载全部配置，关闭时只是隐藏而非退出。' },
-  { emoji: '🍮', title: '果冻物理交互', desc: '纯代码绘制的角色拥有真实的「果冻感」：点击瞬间 Q 弹形变，随后阻尼回弹；待机时随呼吸般起伏，拖拽时身体拉伸——每一帧都由统一渲染循环精算，手感治愈。' },
-  { emoji: '💗', title: '好感度进化', image: '/screens/haogandu.png', desc: '从「陌生」到「羁绊」共四个关系等级。每日打卡、抚摸、深度对话都会悄悄拉近代际；用吃醋、委屈、撒娇来表达情绪，从不会冷冰冰地播报数值。' },
-  { emoji: '🧠', title: 'AI 对话与记忆召回', image: '/screens/duihua.png', desc: 'OpenAI 兼容流式对话（SSE）如打字机般逐字呈现；每轮对话后异步抽取事实与摘要写入本地向量库。可使用内置体验额度或自备 API Key，两种凭据链路彼此独立。' },
-  { emoji: '⏰', title: '主动互动', image: '/screens/wurao.png', desc: '按时间窗口（如早安 08:30–09:30）而非准点闹钟主动找你；同时感知前台进程，当你在写代码或打游戏时，它会懂事地保持安静。' },
-  { emoji: '🐶', title: '形象自由切换', image: '/screens/xingxiang.png', desc: '内置猫狗两套纯代码形象，以及自定义 PNG 形象的导入、重命名与删除，均可一键切换。设置预览区的名字会跟随当前选中的形象。' },
-  { emoji: '🧲', title: '边缘吸附与贴边静默', desc: '拖到屏幕左缘或右缘即贴边躺倒，这是系统默认行为，不受开关控制。「贴边静默」开启后只停止主动发消息——双击对话、抚摸、后台日记与好感度衰减全部照常；吸附露出比例可在 30%–80% 之间随时调整。' },
-  { emoji: '📖', title: '划词翻译', desc: '选中屏幕上的文字即可快速翻译，全程不读写剪贴板、也不注入快捷键；终端等无法读取选区的场景不弹工具条并给出可行动提示。翻译凭据随应用内置、与对话凭据互不干扰。' },
-  { emoji: '🔍', title: '联网搜索', image: '/screens/llm.png', desc: '对话中可调用联网搜索补全实时信息，让七七的回答既私人又不过时。' }
+  { emoji: '🪟', title: 'Dual-window Pet', image: '/screens/zhuochong.png', desc: 'A transparent, always-on-top pet window in the corner of your screen, rendering only the character and speech bubbles; a separate settings panel holds all configuration and simply hides instead of quitting.' },
+  { emoji: '🍮', title: 'Jelly Physics', desc: 'A purely code-drawn character with a real jelly feel: it squishes on click with damped rebound, breathes while idle, and stretches when dragged — every frame computed by a single render loop.' },
+  { emoji: '💗', title: 'Affection Growth', image: '/screens/haogandu.png', desc: 'Four relationship tiers from Stranger to Bond. Daily check-ins, petting and deep conversations quietly bring you closer — expressed through jealousy and affection, never a cold number.' },
+  { emoji: '🧠', title: 'AI Chat & Memory Recall', image: '/screens/duihua.png', desc: 'OpenAI-compatible streaming chat rendered typewriter-style, with facts and summaries extracted into a local vector store after each turn. Use the built-in trial quota or bring your own key — two independent credential chains.' },
+  { emoji: '⏰', title: 'Proactive Moments', image: '/screens/wurao.png', desc: 'Qiqi reaches out by time windows (e.g. good-morning 08:30–09:30) rather than exact alarms, and senses the foreground process — staying politely silent while you code or game.' },
+  { emoji: '🐶', title: 'Switchable Avatars', image: '/screens/xingxiang.png', desc: 'Built-in cat and dog avatars plus custom PNG avatars you can import, rename and delete, all swappable in one click. The name under the preview follows the selected avatar.' },
+  { emoji: '🧲', title: 'Edge Snap & Snap Silence', desc: 'Drag to the left or right edge and Qiqi lies down against it — an always-on system behaviour. Snap Silence only stops proactive messages: double-click chat, petting, background diary and affection decay all continue as usual. The reveal ratio is adjustable from 30% to 80% at any time.' },
+  { emoji: '📖', title: 'Selection Translation', desc: 'Select text on screen to translate it instantly. Text is read through UI Automation only — never via your clipboard or injected keystrokes. If a selection can’t be read (e.g. in a terminal), no toolbar appears and you get an actionable hint. Translation credentials are built in and independent of chat credentials.' },
+  { emoji: '🔍', title: 'Web Search', image: '/screens/llm.png', desc: 'Optionally call web search to enrich real-time answers, keeping Qiqi both personal and up to date.' }
 ]" />
 
 ---
 
-想亲眼看看？前往 [下载页](./download) 把它带回家。
+Want to see it yourself? Head to the [download page](./download) and bring it home.

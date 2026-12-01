@@ -1,33 +1,28 @@
----
-title: 更新日志
-description: 七七桌面数字生命与 AI 桌宠的版本更新历史，记录 v0.1.2、v0.1.1、v0.1.0 的功能改进与问题修复。
----
-
-# 更新日志
+# Changelog
 
 ## v0.1.2 · 2026-11-16
 
-- 📖 划词翻译改为 UI Automation 只读选区：手势探测与取词全程不读写剪贴板、不注入快捷键，你已复制的文字、图片或文件不会再被覆盖或清空。
-- 🛡️ 终端、远程桌面等无法读取选区的场景不再弹出工具条，并给出可行动提示；工具条「复制」按钮保留，是否写入剪贴板始终由你决定。
+- 📖 Selection translation now reads selected text through UI Automation only: gesture probing and capture never write to or clear your clipboard, and never inject keystrokes. Text, images and files you already copied stay untouched.
+- 🛡️ In windows where selections can't be read (terminals, remote desktop, custom-drawn UI), the toolbar no longer appears and an actionable hint is shown. The toolbar's Copy button remains — only you decide what goes to the clipboard.
 
 ## v0.1.1 · 2026-11-16
 
-- 🧲 边缘吸附改为系统默认：拖到左右边缘即贴边躺倒，不再受开关控制。
-- 🤫 「边缘吸附休眠」更名为「贴边静默」，开启后只停止主动发消息；对话、抚摸、后台日记与好感度衰减照常。
-- 🎚️ 吸附露出比例与静默开关完全正交，30%–80% 随时可调、下次贴边生效。
-- 🐶 自定义 PNG 形象支持导入、重命名与删除；设置预览区名称跟随当前选中的形象。
-- 📖 划词翻译上线，翻译与对话凭据各自独立，均由 Rust 侧加密管理。
-- 🧠 对话链路稳定性：SSE 长流不再被 30 秒超时掐断、`[DONE]` 主动收尾、逐帧累计用量不再吞掉正文、强制 HTTP/1.1 避免解码错误；内置体验额度参与条件修正。
-- 🩹 修复首次拖动贴边时形象弹出与点击穿透：实时同步舞台尺寸、命中区即时补报与越界兜底、首启兜底重建。
+- 🧲 Edge snapping is now a system default: drag to the left or right edge to lie down against it, regardless of any switch.
+- 🤫 "Edge-snap Sleep" is now "Snap Silence": when enabled it only stops proactive messages; chat, petting, background diary and affection decay continue as usual.
+- 🎚️ Snap reveal ratio is fully independent of Snap Silence — adjustable from 30% to 80% at any time, taking effect on the next snap.
+- 🐶 Custom PNG avatars can be imported, renamed and deleted; the preview name follows the selected avatar.
+- 📖 Selection translation is here, with chat and translation using separate credentials managed on the Rust side.
+- 🧠 Chat reliability: long SSE streams are no longer cut off by a 30-second timeout, `[DONE]` now ends streams cleanly, per-frame usage no longer swallows text deltas, and HTTP/1.1 is enforced to avoid decode errors; built-in quota eligibility was corrected.
+- 🩹 Fixed the first-snap "avatar pops out and whole window clicks through" issue with live viewport sizing, immediate hit-region reporting with out-of-bounds fallback, and a first-snap rebuild fallback.
 
 ## v0.1.0 · 2026-11-05
 
-- 🎉 首个公开版本发布。
-- 🪟 双窗口桌宠：透明置顶桌宠层 + 自绘设置面板。
-- 🍮 果冻物理交互：点击回弹、呼吸起伏、拖拽拉伸。
-- 💗 好感度关系引擎：四级关系，情绪化表达。
-- 🧠 AI 对话与记忆召回：流式对话 + 本地向量记忆。
-- ⏰ 主动互动：时间窗口 + 情境感知。
-- 🐶 内置猫 / 狗狗形象切换。
-- 🔍 联网搜索补全。
-- 🔒 全量本地 SQLCipher 加密存储。
+- 🎉 First public release.
+- 🪟 Dual-window pet: transparent always-on-top pet layer + self-drawn settings panel.
+- 🍮 Jelly physics: click rebound, breathing idle, drag stretch.
+- 💗 Affection engine: four tiers with emotional expression.
+- 🧠 AI chat & memory recall: streaming chat + local vector memory.
+- ⏰ Proactive moments: time windows + context awareness.
+- 🐶 Built-in cat / dog avatar switching.
+- 🔍 Web search enrichment.
+- 🔒 Fully local SQLCipher encrypted storage.

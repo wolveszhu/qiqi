@@ -1,41 +1,40 @@
 ---
 layout: page
-description: 七七是一款住在你桌面上的数字生命与 AI 桌宠，有性格、有记忆、有主动性，会主动找你说话。支持双窗口桌宠、果冻物理、好感度进化、AI 对话与本地加密，免费下载 Windows 版。
 ---
 
 <Hero
   emoji="🐾"
-  title="七七 · 住在你桌面上的数字生命"
-  subtitle="有性格、有记忆、有主动性。它会主动找你说话，陪你度过每一天。"
-  primary-text="立即下载"
-  primary-link="/download"
-  secondary-text="了解功能"
-  secondary-link="/features"
+  title="Qiqi · A Digital Life on Your Desktop"
+  subtitle="With personality, memory, and initiative — it talks to you first, and stays with you every day."
+  primary-text="Download Now"
+  primary-link="/en/download"
+  secondary-text="Explore Features"
+  secondary-link="/en/features"
 />
 
-## 它会做什么
+## What it does
 
 <FeatureGrid :features="[
-  { emoji: '🪟', title: '双窗口桌宠', desc: '透明置顶的桌宠层 + 自绘设置面板，安静地住在你屏幕角落。' },
-  { emoji: '🍮', title: '果冻物理交互', desc: '点击会 Q 弹回弹，呼吸般起伏，拖拽有拉伸形变，手感治愈。' },
-  { emoji: '💗', title: '好感度进化', desc: '从陌生到羁绊四级关系，互动越多越亲近，从不播报冰冷数值。' },
-  { emoji: '🧠', title: 'AI 对话与记忆', desc: '流式对话逐字呈现，自动抽取事实与摘要；支持自备 Key 或内置体验额度。' },
-  { emoji: '⏰', title: '主动互动', desc: '按时间窗口与情境感知主动找你，工作与游戏时懂得安静。' },
-  { emoji: '🐶', title: '形象自由切换', desc: '内置猫狗与自定义 PNG 形象一键切换，预览名称跟随当前形象。' },
-  { emoji: '🧲', title: '边缘吸附 · 贴边静默', desc: '拖到左右边缘即贴边躺倒（系统默认）；「贴边静默」只停止主动消息，其他互动照常。' },
-  { emoji: '📖', title: '划词翻译', desc: '选中文字即可快速翻译，全程不改动你的剪贴板；翻译凭据由本地加密管理。' }
+  { emoji: '🪟', title: 'Dual-window Pet', desc: 'A transparent, always-on-top pet layer plus a self-drawn settings panel living quietly in your screen corner.' },
+  { emoji: '🍮', title: 'Jelly Physics', desc: 'Q-bouncy on click, breathing while idle, stretchy on drag — a healing, tactile feel.' },
+  { emoji: '💗', title: 'Affection Growth', desc: 'Four relationship tiers from Stranger to Bond; the more you interact, the closer it gets.' },
+  { emoji: '🧠', title: 'AI Chat & Memory', desc: 'Streaming chat rendered word by word, with automatic fact and summary recall. Bring your own key or use the built-in trial quota.' },
+  { emoji: '⏰', title: 'Proactive Moments', desc: 'Reaches out by time windows and context, and stays quiet while you work or game.' },
+  { emoji: '🐶', title: 'Switchable Avatars', desc: 'Built-in cat, dog and custom PNG avatars, swappable in one click; the preview name follows the selected avatar.' },
+  { emoji: '🧲', title: 'Edge Snap & Silence', desc: 'Drag to the left or right edge to lie down against it (always on). Snap Silence only stops proactive messages — everything else continues.' },
+  { emoji: '📖', title: 'Selection Translation', desc: 'Select on-screen text to translate instantly — your clipboard is never touched; translation credentials are managed locally.' }
 ]" />
 
-## 为什么选择七七
+## Why Qiqi
 
 <FeatureGrid :features="[
-  { emoji: '🔒', title: '本地加密', desc: '所有记忆与设置经 SQLCipher 本地加密，密钥与数据不出本机。' },
-  { emoji: '⚡', title: '轻盈省电', desc: 'Rust 系统外壳 + WebView 渲染，待机低占用，几乎不打扰你。' },
-  { emoji: '🛠️', title: '零门槛配置', desc: '自带 API 配置向导，粘贴 Key 即可对话，新手三分钟上手。' }
+  { emoji: '🔒', title: 'Local Encryption', desc: 'All memories and settings are encrypted locally with SQLCipher; keys never leave your machine.' },
+  { emoji: '⚡', title: 'Light & Efficient', desc: 'A Rust system shell with a WebView renderer keeps idle overhead tiny.' },
+  { emoji: '🛠️', title: 'Zero-friction Setup', desc: 'A built-in API wizard gets you chatting in three minutes with just a key paste.' }
 ]" :columns="3" />
 
 <div class="cta-wrap">
-  <a class="jelly-btn jelly-btn--primary" href="/download">免费下载 for Windows</a>
+  <a class="jelly-btn jelly-btn--primary" href="/en/download">Download for Windows — Free</a>
 </div>
 
 <style>

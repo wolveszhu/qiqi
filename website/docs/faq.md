@@ -1,48 +1,43 @@
----
-title: 常见问题
-description: 七七桌宠常见问题解答：是否免费、边缘吸附与贴边静默、吸附露出比例、聊天记录安全、资源占用、支持平台、形象切换、划词翻译与退出方式。
----
+# FAQ
 
-# 常见问题
+### Is Qiqi free?
 
-### 七七是免费的吗？
+Qiqi itself is completely free. AI chat can use the built-in trial quota (Zhipu / SiliconFlow), or you can enter your own OpenAI-compatible API key in settings (BYOK). Both support streaming chat and local memory recall.
 
-七七本体完全免费。AI 对话可使用内置的体验额度（智谱 / 硅基流动），也可以在设置中填入自己的 OpenAI 兼容 API Key（BYOK）。两种方式都支持流式对话与本地记忆召回。
+### How do edge snapping and "Snap Silence" relate?
 
-### 边缘吸附和「贴边静默」是什么关系？
+Edge snapping is a system default: drag Qiqi to the left or right edge of your screen and it lies down against it, revealing the configured portion of the avatar; drag it away to restore. No switch controls this.
 
-边缘吸附是系统默认功能：把七七拖到屏幕左缘或右缘，它就会贴边躺倒并按设定比例露出身体，拖离边缘即恢复——这与任何开关无关。
+The "Snap Silence" switch **only stops proactive messages**: while enabled, Qiqi won't initiate chats when snapped. Double-click chat, petting, background diary and affection decay all continue as usual.
 
-「贴边静默」开关**只负责不主动发消息**：开启后，贴边期间不再弹出主动话术；双击对话、点击抚摸、后台日记与好感度衰减全部照常。
+### Can I adjust how much is revealed when snapped?
 
-### 吸附时露出多少可以调吗？
+Yes. Settings → Avatar → "Snap Reveal Ratio" adjusts it between 30% and 80%, saved as soon as you release the slider. It is independent of "Snap Silence": you can change it with the switch on or off, and it takes effect the next time you snap.
 
-可以。设置 → 形象 →「吸附露出比例」可在 30%–80% 之间调整，拖动结束即保存。这个滑杆与「贴边静默」开关互不依赖：静默开或关都能改，下一次贴边时生效。
+### Is my chat history and memory safe?
 
-### 我的聊天记录和记忆安全吗？
+Very safe. All messages, facts, summaries, and settings are stored in a local SQLite database encrypted with SQLCipher. The key is kept in your system credentials; data is **never uploaded to any cloud**. Neither API keys nor built-in service credentials are written to the frontend or stored in plaintext.
 
-非常安全。所有消息、事实、摘要与设置都存储在本机 SQLite 数据库，并用 SQLCipher 全库 AES 加密。密钥保存在你的系统凭据中，数据**不会上传到任何云端**；API Key 与内置服务凭据都不写入前端或明文落盘。
+### Does Qiqi keep consuming resources?
 
-### 七七会一直占用资源吗？
+No. Built on a Rust system shell with a WebView renderer, it has minimal CPU usage when idle and drops to a lower frame rate to save power.
 
-不会。它基于 Rust 系统外壳 + WebView 渲染，待机时 CPU 占用极低、内存占用小，并会自动降到较低帧率以省电。
+### Why can't I see the pet window?
 
-### 为什么我看不到桌宠窗口？
+The pet window is transparent and always on top in a screen corner, and may be covered by other windows. Try moving the foreground window, or adjust its position and visibility in the settings panel.
 
-桌宠窗口默认透明且置顶在屏幕角落，可能被其他窗口遮挡。尝试移动前景窗口，或在设置面板中调整它的位置与显示状态。
+### Does it support macOS / Linux?
 
-### 支持 macOS / Linux 吗？
+Currently only Windows 10 and later (x64) are supported. Other platforms are on the roadmap.
 
-当前仅支持 Windows 10 及以上（x64）。其他平台的支持在规划中。
+### How do I switch cat / dog / custom avatars?
 
-### 怎么切换猫 / 狗狗 / 自定义形象？
+Open Settings → Avatar to switch between the built-in cat, dog and any imported custom PNG avatars. You can also rename or delete custom avatars. The name under the preview follows the currently selected avatar.
 
-打开设置面板 →「形象」，即可在内置猫狗与已导入的自定义 PNG 形象之间一键切换，也支持重命名与删除。预览区显示的名字会跟随当前选中的形象。
+### Does selection translation need extra setup?
 
-### 划词翻译需要额外配置吗？
+No. Select text on screen and use the toolbar to translate it. Translation credentials are built in and managed on the Rust side; chat and translation use separate credential chains. Selecting text never changes your clipboard — anything you already copied (text, images or files) stays intact. The toolbar's Copy button still lets you copy the selected text on purpose.
 
-不需要。选中屏幕上的文字即可通过工具条翻译，翻译服务凭据随应用内置并由 Rust 侧管理；对话与翻译使用各自独立的凭据链路。划词过程不会改动你的剪贴板——已复制的文字、图片或文件都保持原样；工具条上的「复制」按钮仍可主动复制选中原文。
+### How do I quit the app?
 
-### 怎么退出程序？
-
-七七常驻后台，关闭设置窗口只是隐藏。真正的退出入口在系统托盘菜单中。
+Qiqi stays resident in the background; closing the settings window only hides it. The real exit entry is in the system tray menu.
